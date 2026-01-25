@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Web2Markdown",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A simple Chrome extension that converts the current page to a Markdown file.",
   "permissions": ["tabs", "activeTab", "scripting", "storage"],
   "options_page": "options.html",
