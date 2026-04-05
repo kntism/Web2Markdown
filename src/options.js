@@ -2,17 +2,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const saveButton = document.getElementById("save");
   const excludeTagsInput = document.getElementById("excludeTags");
   const useSiteProcessorsCheckbox = document.getElementById("useSiteProcessors");
+  const extractionModeSelect = document.getElementById("extractionMode");
   const processorsList = document.getElementById("processorsList");
 
   // Load saved settings
   chrome.storage.sync.get(
-    ["excludeTags", "useSiteProcessors", "enabledProcessors"],
+    ["excludeTags", "useSiteProcessors", "enabledProcessors", "extractionMode"],
     (result) => {
       if (result.excludeTags) {
         excludeTagsInput.value = result.excludeTags;
       }
       if (result.useSiteProcessors !== undefined) {
         useSiteProcessorsCheckbox.checked = result.useSiteProcessors;
+      }
+      if (result.extractionMode) {
+        extractionModeSelect.value = result.extractionMode;
       }
 
       // Load processors
@@ -68,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
   saveButton.addEventListener("click", () => {
     const excludeTags = excludeTagsInput.value;
     const useSiteProcessors = useSiteProcessorsCheckbox.checked;
+    const extractionMode = extractionModeSelect.value;
 
     // Collect processor enable/disable states
     const enabledProcessors = {};
@@ -78,11 +83,12 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("Saving settings:", {
       excludeTags,
       useSiteProcessors,
+      extractionMode,
       enabledProcessors,
     });
 
     chrome.storage.sync.set(
-      { excludeTags, useSiteProcessors, enabledProcessors },
+      { excludeTags, useSiteProcessors, extractionMode, enabledProcessors },
       () => {
         // Update button text temporarily to show success
         const originalText = saveButton.textContent;

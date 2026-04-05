@@ -26,6 +26,32 @@
         </div>
       </section>
 
+      <!-- Extraction Mode Section -->
+      <section class="section">
+        <h2 class="section-title">Extraction Mode</h2>
+        <p class="section-desc">
+          Choose how content is extracted from web pages.
+        </p>
+
+        <div class="input-form">
+          <label for="extractionMode" class="label">Extraction Mode:</label>
+          <select id="extractionMode" class="input-field">
+            <option value="smart" selected>
+              Smart (Recommended) - Site processors → Readability → Heuristic
+            </option>
+            <option value="readability">
+              Readability Only - Best for articles and blog posts
+            </option>
+            <option value="generic">
+              Generic - Original behavior (entire page)
+            </option>
+          </select>
+          <small class="help-text">
+            Smart mode tries multiple strategies for best results.
+          </small>
+        </div>
+      </section>
+
       <!-- Generic Conversion Section -->
       <section class="section">
         <h2 class="section-title">Generic Conversion</h2>
