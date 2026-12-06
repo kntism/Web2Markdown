@@ -1,80 +1,106 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="utf-8" />
     <title>Web2Markdown Options</title>
+    <link rel="stylesheet" type="text/css" href="./styles/tokens.css" />
     <link rel="stylesheet" type="text/css" href="./styles/options.css" />
   </head>
   <body>
-    <main class="container">
-      <h1>Web2Markdown Options</h1>
+    <main class="page">
+      <header class="page-header">
+        <img class="logo" src="images/icon48.png" alt="" width="40" height="40" />
+        <div class="page-heading">
+          <h1>Web2Markdown</h1>
+          <p>Settings</p>
+        </div>
+        <span class="version" id="version"></span>
+      </header>
 
-      <!-- Site Processors Section -->
-      <section class="section">
-        <h2 class="section-title">Site Processors</h2>
-        <p class="section-desc">
-          Site processors provide optimized content extraction for specific websites.
-          When enabled, they will be used instead of the generic conversion.
-        </p>
+      <section class="card">
+        <div class="section-head">
+          <h2>Extraction</h2>
+          <p>Choose how the page content is located before conversion.</p>
+        </div>
 
-        <label class="checkbox-label">
-          <input type="checkbox" id="useSiteProcessors" checked />
-          <span>Enable site-specific processors</span>
+        <div
+          class="mode-list"
+          id="modeList"
+          role="radiogroup"
+          aria-label="Extraction mode"
+        ></div>
+
+        <label class="row">
+          <span class="row-text">
+            <span class="row-title">Use site-specific processors</span>
+            <span class="row-desc">
+              Only applies to Smart mode. Processors are optimized extractors for
+              specific domains.
+            </span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="useSiteProcessors" />
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Site processors</h2>
+          <p>Per-site extractors used by Smart mode.</p>
+        </div>
+
+        <div id="processorsList" class="processors-list"></div>
+        <p id="processorsEmpty" class="empty" hidden>No site processors available.</p>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Output</h2>
+          <p>What the downloaded Markdown file contains.</p>
+        </div>
+
+        <label class="row">
+          <span class="row-text">
+            <span class="row-title">Include source metadata</span>
+            <span class="row-desc">
+              Adds YAML front matter with the title, source URL, author, date and
+              site.
+            </span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="includeFrontMatter" />
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
         </label>
 
-        <div id="processorsList" class="processors-list">
-          <!-- Processors will be loaded dynamically -->
-        </div>
-      </section>
-
-      <!-- Extraction Mode Section -->
-      <section class="section">
-        <h2 class="section-title">Extraction Mode</h2>
-        <p class="section-desc">
-          Choose how content is extracted from web pages.
-        </p>
-
-        <div class="input-form">
-          <label for="extractionMode" class="label">Extraction Mode:</label>
-          <select id="extractionMode" class="input-field">
-            <option value="smart" selected>
-              Smart (Recommended) - Site processors → Readability → Heuristic
-            </option>
-            <option value="readability">
-              Readability Only - Best for articles and blog posts
-            </option>
-            <option value="generic">
-              Generic - Original behavior (entire page)
-            </option>
-          </select>
-          <small class="help-text">
-            Smart mode tries multiple strategies for best results.
-          </small>
-        </div>
-      </section>
-
-      <!-- Generic Conversion Section -->
-      <section class="section">
-        <h2 class="section-title">Generic Conversion</h2>
-        <p class="section-desc">
-          Settings for generic conversion (used when no site processor is available).
-        </p>
-
-        <div class="input-form">
-          <label for="excludeTags" class="label">Exclude HTML Tags:</label>
+        <div class="field">
+          <label class="field-label" for="excludeTags">
+            Exclude tags (whole-page mode)
+          </label>
           <input
-            type="text"
             id="excludeTags"
-            class="input-field"
-            placeholder="e.g., script,style,noscript"
+            class="input"
+            type="text"
+            placeholder="script,style,noscript"
           />
-          <small class="help-text">
-            Comma-separated HTML tags to remove from the page before conversion.
-          </small>
+          <p class="field-help">
+            Comma-separated HTML tags removed before whole-page conversion.
+          </p>
         </div>
       </section>
 
-      <button id="save" class="button">Save Settings</button>
+      <footer class="actions">
+        <button id="save" class="button primary" type="button">Save changes</button>
+        <button id="reset" class="button ghost" type="button">
+          Reset to defaults
+        </button>
+        <span id="saveStatus" class="save-status" role="status" aria-live="polite"></span>
+      </footer>
     </main>
+
+    <script src="src/shared.js"></script>
     <script src="src/siteProcessors.js"></script>
     <script src="src/options.js"></script>
   </body>

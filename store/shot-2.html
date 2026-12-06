@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    position: relative;
+    background: linear-gradient(180deg, #f9fafc 0%, #eef3f9 100%);
+    color: #111827;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    width: 760px; height: 760px;
+    right: -220px; top: -300px;
+    background: radial-gradient(circle, rgba(10, 102, 208, 0.13), rgba(10, 102, 208, 0) 68%);
+  }
+  body::after {
+    content: "";
+    position: absolute;
+    width: 520px; height: 520px;
+    left: -260px; bottom: -320px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0) 68%);
+  }
+  .stage { position: relative; z-index: 1; height: 100%; padding: 64px 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; }
+  .kicker { margin-top: 64px; font-size: 12px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: #0a66d0; }
+  h1 { margin: 14px 0 0; max-width: 560px; font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 720; }
+  .sub { margin: 20px 0 0; max-width: 500px; font-size: 16px; line-height: 1.6; color: #556070; }
+  .bullets { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 14.5px; color: #374151; }
+  .bullets li { display: flex; align-items: center; gap: 10px; }
+  .check { width: 18px; height: 18px; border-radius: 50%; background: #eaf2fd; display: grid; place-items: center; }
+  .check svg { width: 10px; height: 10px; }
+  .footer { position: absolute; left: 72px; bottom: 42px; font-size: 12px; color: #7b8494; }
+  .dot { display: inline-block; width: 4px; height: 4px; margin: 0 9px 2px; border-radius: 50%; background: #aab2c0; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand"><img src="icon.png" alt="" />Web2Markdown</div>
+    <div class="kicker">Output</div>
+    <h1>Tables, code and links survive.</h1>
+    <p class="sub">Built for reading and for models. GFM tables, fenced code with language, absolute URLs, lazy images, and optional YAML front matter.</p>
+    <ul class="bullets">
+      <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#0a66d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Source URL and metadata in front matter</li>
+      <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#0a66d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Images resolved from <span style="font-family: ui-monospace, Consolas, monospace; font-size: 13px;">data-src</span> and <span style="font-family: ui-monospace, Consolas, monospace; font-size: 13px;">srcset</span></li>
+      <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#0a66d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>One conversion, downloaded or copied</li>
+    </ul>
+    <div class="footer">No network requests<span class="dot"></span>No analytics<span class="dot"></span>No remote code</div>
+  </div>
+
+  <div style="position:absolute; right:72px; top:96px; width:620px; background:#fff; border:1px solid #e4e8ef; border-radius:18px; box-shadow:0 30px 70px rgba(15,23,42,.14); overflow:hidden;">
+    <div style="display:flex; align-items:center; gap:8px; padding:14px 18px; border-bottom:1px solid #eef0f4; background:#fbfcfd;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#7b8494" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+      <span style="font-family: ui-monospace, Consolas, monospace; font-size: 12px; color:#556070;">runway-calculator.md</span>
+      <span style="margin-left:auto; padding:2px 7px; border-radius:999px; background:#eaf2fd; color:#0a66d0; font-size:10px; font-weight:650; letter-spacing:.04em; text-transform:uppercase;">readability</span>
+    </div>
+    <pre style="margin:0; padding:20px 22px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.65; color:#1f2937; white-space:pre-wrap;"><span style="color:#8a94a6;">---</span>
+<span style="color:#0a66d0;">title:</span> <span style="color:#15803d;">"Building a Startup Runway Calculator"</span>
+<span style="color:#0a66d0;">source:</span> <span style="color:#15803d;">"https://example.com/runway"</span>
+<span style="color:#0a66d0;">author:</span> <span style="color:#15803d;">"Example Team"</span>
+<span style="color:#8a94a6;">---</span>
+
+<span style="font-weight:700;"># Building a Startup Runway Calculator</span>
+
+<span style="font-weight:700;">## Monthly burn</span>
+
+| Item | Monthly cost |
+| --- | --- |
+| Salaries | $42,000 |
+| Infrastructure | $3,500 |
+
+<span style="font-weight:700;">## Calculation</span>
+
+<span style="color:#8a94a6;">```js</span>
+const runway = cash / burn;
+console.log(runway);
+<span style="color:#8a94a6;">```</span></pre>
+  </div>
+</body>
+</html>

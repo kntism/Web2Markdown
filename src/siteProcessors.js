@@ -10,8 +10,11 @@
  * }
  */
 
-const SiteProcessors = (() => {
+// var (not const) so popup.js can re-inject this file into the same tab.
+var SiteProcessors = (() => {
   'use strict';
+
+  const Shared = globalThis.Web2MarkdownShared;
 
   // ============================================================================
   // Twitter/X Article Processor
@@ -26,22 +29,14 @@ const SiteProcessors = (() => {
     },
 
     extract(doc) {
-      // Get the clean article HTML
-      const articleHtml = this.extractArticleHtml(doc);
-
-      // Use TurndownService to convert HTML to Markdown (preserves formatting)
-      const turndownService = (typeof TurndownService !== 'undefined')
-        ? new TurndownService({
-            headingStyle: 'atx',
-            bulletListMarker: '-'
-          })
-        : null;
-
-      if (!turndownService) {
-        console.error('TurndownService not available');
-        return '';
+      // Shared configuration, injected by popup.js before this file.
+      if (typeof Web2MarkdownConverter === 'undefined') {
+        throw new Error('Web2MarkdownConverter is not loaded');
       }
 
+      // Get the clean article HTML
+      const articleHtml = this.extractArticleHtml(doc);
+      const turndownService = Web2MarkdownConverter.createTurndownService();
       const bodyMarkdown = turndownService.turndown(articleHtml);
 
       // Build final markdown with header info
@@ -115,16 +110,15 @@ const SiteProcessors = (() => {
         if (metaAuthor) authorName = metaAuthor.getAttribute('content');
       }
 
-      if (authorName) lines.push('**作者**: ' + authorName);
-      if (authorUsername) lines.push('**用户名**: ' + authorUsername);
+      if (authorName) lines.push('**Author**: ' + authorName);
+      if (authorUsername) lines.push('**Username**: ' + authorUsername);
 
       // Extract publication date if available
       const timeEl = doc.querySelector('time');
       if (timeEl) {
         const datetime = timeEl.getAttribute('datetime');
         if (datetime) {
-          const date = new Date(datetime).toLocaleDateString('zh-CN');
-          lines.push('**发布时间**: ' + date);
+          lines.push('**Published**: ' + Shared.formatDate(datetime));
         }
       }
 

@@ -1,14 +1,86 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <script src="lib/turndown.js"></script>
-    <title>Web To Markdown</title>
+    <meta charset="utf-8" />
+    <title>Web2Markdown</title>
+    <link rel="stylesheet" type="text/css" href="./styles/tokens.css" />
     <link rel="stylesheet" type="text/css" href="./styles/popup.css" />
   </head>
   <body>
-    <h1>Convert The Current Page to Markdown</h1>
-    <button id="convertToMarkdown">Convert and Download</button>
-    <div id="message"></div>
+    <main class="popup">
+      <header class="header">
+        <img class="logo" src="images/icon48.png" alt="" width="30" height="30" />
+        <div class="heading">
+          <h1>Web2Markdown</h1>
+          <p class="subtitle">Convert this page to a Markdown file</p>
+        </div>
+        <button
+          class="icon-button"
+          id="openOptions"
+          type="button"
+          aria-label="Open options"
+          title="Options"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div class="actions">
+        <button id="downloadButton" class="button primary" type="button">
+          <svg
+            class="button-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 21h16" />
+          </svg>
+          <span class="button-label">Download .md</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+
+        <button id="copyButton" class="button secondary" type="button">
+          <svg
+            class="button-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+          </svg>
+          <span class="button-label">Copy</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div id="message" class="status" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <script src="src/shared.js"></script>
     <script src="src/popup.js"></script>
   </body>
 </html>

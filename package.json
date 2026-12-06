@@ -1,0 +1,15 @@
+{
+  "name": "web2markdown",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Chrome extension that converts the current page to Markdown.",
+  "scripts": {
+    "test": "node --test",
+    "package": "node scripts/package.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "release:token": "node scripts/get-refresh-token.mjs",
+    "release:upload": "node scripts/publish.mjs",
+    "github:secrets": "powershell -ExecutionPolicy Bypass -File scripts/setup-github-secrets.ps1",
+    "screenshots": "powershell -ExecutionPolicy Bypass -File store/build.ps1"
+  }
+}

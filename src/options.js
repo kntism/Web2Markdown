@@ -1,105 +1,199 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const saveButton = document.getElementById("save");
-  const excludeTagsInput = document.getElementById("excludeTags");
-  const useSiteProcessorsCheckbox = document.getElementById("useSiteProcessors");
-  const extractionModeSelect = document.getElementById("extractionMode");
-  const processorsList = document.getElementById("processorsList");
+const Shared = globalThis.Web2MarkdownShared;
 
-  // Load saved settings
-  chrome.storage.sync.get(
-    ["excludeTags", "useSiteProcessors", "enabledProcessors", "extractionMode"],
-    (result) => {
-      if (result.excludeTags) {
-        excludeTagsInput.value = result.excludeTags;
-      }
-      if (result.useSiteProcessors !== undefined) {
-        useSiteProcessorsCheckbox.checked = result.useSiteProcessors;
-      }
-      if (result.extractionMode) {
-        extractionModeSelect.value = result.extractionMode;
+document.addEventListener("DOMContentLoaded", async () => {
+  const elements = {
+    version: document.getElementById("version"),
+    modeList: document.getElementById("modeList"),
+    useSiteProcessors: document.getElementById("useSiteProcessors"),
+    processorsList: document.getElementById("processorsList"),
+    processorsEmpty: document.getElementById("processorsEmpty"),
+    includeFrontMatter: document.getElementById("includeFrontMatter"),
+    excludeTags: document.getElementById("excludeTags"),
+    save: document.getElementById("save"),
+    reset: document.getElementById("reset"),
+    saveStatus: document.getElementById("saveStatus"),
+  };
+
+  let statusTimer = null;
+
+  elements.version.textContent = "v" + chrome.runtime.getManifest().version;
+  elements.modeList.addEventListener("change", updateSelectedMode);
+  elements.save.addEventListener("click", saveSettings);
+  elements.reset.addEventListener("click", resetSettings);
+
+  let settings = Shared.DEFAULT_SETTINGS;
+  try {
+    settings = await chrome.storage.sync.get(Shared.DEFAULT_SETTINGS);
+  } catch (error) {
+    setStatus("Couldn't load settings: " + error.message, "error");
+  }
+
+  applySettings(settings);
+
+  function applySettings(current) {
+    renderModes(current.extractionMode);
+    elements.useSiteProcessors.checked = current.useSiteProcessors !== false;
+    elements.includeFrontMatter.checked = current.includeFrontMatter !== false;
+    elements.excludeTags.value = current.excludeTags || "";
+    renderProcessors(current.enabledProcessors || {});
+  }
+
+  function renderModes(selected) {
+    elements.modeList.replaceChildren();
+
+    Shared.MODES.forEach((mode) => {
+      const label = document.createElement("label");
+      label.className = "mode";
+      label.dataset.value = mode.value;
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "extractionMode";
+      input.value = mode.value;
+      input.checked = mode.value === selected;
+      label.classList.toggle("is-selected", input.checked);
+
+      const body = document.createElement("span");
+      body.className = "mode-body";
+
+      const head = document.createElement("span");
+      head.className = "mode-head";
+
+      const title = document.createElement("span");
+      title.className = "mode-title";
+      title.textContent = mode.label;
+      head.append(title);
+
+      if (mode.recommended) {
+        const badge = document.createElement("span");
+        badge.className = "mode-badge";
+        badge.textContent = "Recommended";
+        head.append(badge);
       }
 
-      // Load processors
-      loadProcessors(result.enabledProcessors || {});
-    }
-  );
+      const description = document.createElement("span");
+      description.className = "mode-desc";
+      description.textContent = mode.description;
 
-  function loadProcessors(enabledProcessors) {
-    // Get processors from the SiteProcessors module
+      const chain = document.createElement("span");
+      chain.className = "mode-chain";
+      chain.textContent = mode.chain;
+
+      body.append(head, description, chain);
+      label.append(input, body);
+      elements.modeList.append(label);
+    });
+  }
+
+  function updateSelectedMode() {
+    elements.modeList.querySelectorAll(".mode").forEach((label) => {
+      const input = label.querySelector("input");
+      label.classList.toggle("is-selected", input.checked);
+    });
+  }
+
+  function renderProcessors(enabledProcessors) {
     const processors =
       typeof SiteProcessors !== "undefined"
         ? SiteProcessors.getAllProcessors()
         : [];
 
-    if (processors.length === 0) {
-      processorsList.innerHTML =
-        '<p style="color: #666; font-size: 13px;">No site processors available.</p>';
-      return;
-    }
-
-    processorsList.innerHTML = "";
+    elements.processorsList.replaceChildren();
+    elements.processorsEmpty.hidden = processors.length > 0;
 
     processors.forEach((processor) => {
       const isEnabled = enabledProcessors[processor.name] !== false;
 
-      const item = document.createElement("div");
-      item.className = "processor-item";
+      const row = document.createElement("div");
+      row.className = "processor";
 
-      const domainsHtml = processor.domains
-        .map((d) => `<code>${d}</code>`)
-        .join(" ");
+      const info = document.createElement("div");
 
-      item.innerHTML = `
-        <div class="processor-info">
-          <div class="processor-name">${processor.name}</div>
-          <div class="processor-domains">${domainsHtml}</div>
-        </div>
-        <label class="checkbox-label processor-toggle">
-          <input
-            type="checkbox"
-            class="processor-checkbox"
-            data-processor="${processor.name}"
-            ${isEnabled ? "checked" : ""}
-          />
-          <span>Enable</span>
-        </label>
-      `;
+      const name = document.createElement("div");
+      name.className = "processor-name";
+      name.textContent = processor.name;
 
-      processorsList.appendChild(item);
+      const domains = document.createElement("div");
+      domains.className = "domains";
+
+      processor.domains.forEach((domain) => {
+        const code = document.createElement("code");
+        code.textContent = domain;
+        domains.append(code);
+      });
+
+      info.append(name, domains);
+
+      const label = document.createElement("label");
+      label.className = "switch";
+
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.className = "processor-checkbox";
+      input.dataset.processor = processor.name;
+      input.checked = isEnabled;
+      input.setAttribute("aria-label", "Enable " + processor.name);
+
+      const track = document.createElement("span");
+      track.className = "switch-track";
+      track.setAttribute("aria-hidden", "true");
+
+      label.append(input, track);
+      row.append(info, label);
+      elements.processorsList.append(row);
     });
   }
 
-  saveButton.addEventListener("click", () => {
-    const excludeTags = excludeTagsInput.value;
-    const useSiteProcessors = useSiteProcessorsCheckbox.checked;
-    const extractionMode = extractionModeSelect.value;
-
-    // Collect processor enable/disable states
-    const enabledProcessors = {};
-    document.querySelectorAll(".processor-checkbox").forEach((checkbox) => {
-      enabledProcessors[checkbox.dataset.processor] = checkbox.checked;
-    });
-
-    console.log("Saving settings:", {
-      excludeTags,
-      useSiteProcessors,
-      extractionMode,
-      enabledProcessors,
-    });
-
-    chrome.storage.sync.set(
-      { excludeTags, useSiteProcessors, extractionMode, enabledProcessors },
-      () => {
-        // Update button text temporarily to show success
-        const originalText = saveButton.textContent;
-        saveButton.textContent = "Saved!";
-        saveButton.style.backgroundColor = "#28a745";
-
-        setTimeout(() => {
-          saveButton.textContent = originalText;
-          saveButton.style.backgroundColor = "";
-        }, 1500);
-      }
+  function readForm() {
+    const selected = elements.modeList.querySelector(
+      'input[name="extractionMode"]:checked'
     );
-  });
+
+    const enabledProcessors = {};
+    elements.processorsList
+      .querySelectorAll(".processor-checkbox")
+      .forEach((checkbox) => {
+        enabledProcessors[checkbox.dataset.processor] = checkbox.checked;
+      });
+
+    return {
+      extractionMode: selected ? selected.value : "smart",
+      useSiteProcessors: elements.useSiteProcessors.checked,
+      includeFrontMatter: elements.includeFrontMatter.checked,
+      excludeTags: elements.excludeTags.value,
+      enabledProcessors,
+    };
+  }
+
+  async function saveSettings() {
+    try {
+      await chrome.storage.sync.set(readForm());
+      setStatus("Saved.", "success");
+    } catch (error) {
+      setStatus("Couldn't save: " + error.message, "error");
+    }
+  }
+
+  async function resetSettings() {
+    try {
+      await chrome.storage.sync.set(Shared.DEFAULT_SETTINGS);
+      applySettings(Shared.DEFAULT_SETTINGS);
+      setStatus("Defaults restored.", "success");
+    } catch (error) {
+      setStatus("Couldn't reset: " + error.message, "error");
+    }
+  }
+
+  function setStatus(text, state) {
+    clearTimeout(statusTimer);
+    elements.saveStatus.textContent = text;
+    elements.saveStatus.dataset.state = state || "";
+
+    if (state === "success") {
+      statusTimer = setTimeout(() => {
+        elements.saveStatus.textContent = "";
+        elements.saveStatus.dataset.state = "";
+      }, 3000);
+    }
+  }
 });

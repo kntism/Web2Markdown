@@ -1,0 +1,61 @@
+/* Shared design tokens for the popup and options page. */
+:root {
+  color-scheme: light;
+
+  --ink: #16181d;
+  --muted: #667085;
+  --subtle: #475467;
+  --line: #e6e8ee;
+  --line-strong: #d5d9e2;
+  --page: #f7f8fa;
+  --card: #ffffff;
+  --field: #ffffff;
+
+  --accent: #0a66d0;
+  --accent-hover: #0858b4;
+  --accent-soft: #eaf2fd;
+
+  --ok: #14783b;
+  --ok-line: #cdebd9;
+  --ok-bg: #f4fbf7;
+  --bad: #b42318;
+  --bad-line: #f2d2ce;
+  --bad-bg: #fff8f7;
+
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.14);
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --ink: #e8eaee;
+    --muted: #9aa4b2;
+    --subtle: #b4bcc8;
+    --line: #2b303a;
+    --line-strong: #3a414d;
+    --page: #14161b;
+    --card: #1c1f26;
+    --field: #1c1f26;
+
+    --accent: #1f6fd6;
+    --accent-hover: #1a63c4;
+    --accent-soft: #16273c;
+
+    --ok: #5cc98a;
+    --ok-line: #1f4630;
+    --ok-bg: #14231a;
+    --bad: #f97066;
+    --bad-line: #4a2421;
+    --bad-bg: #251614;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+}

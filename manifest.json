@@ -1,12 +1,28 @@
 {
   "manifest_version": 3,
   "name": "Web2Markdown",
-  "version": "0.2.0",
-  "description": "A simple Chrome extension that converts the current page to a Markdown file.",
-  "permissions": ["tabs", "activeTab", "scripting", "storage"],
+  "version": "0.3.0",
+  "description": "Convert the current page to a clean Markdown file with tables, code blocks and source metadata.",
+  "minimum_chrome_version": "102",
+  "homepage_url": "https://github.com/kntism/Web2Markdown",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "downloads"
+  ],
   "options_page": "options.html",
   "background": {
     "service_worker": "background.js"
+  },
+  "commands": {
+    "convert-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Convert the current page to Markdown"
+    }
   },
   "action": {
     "default_popup": "popup.html",

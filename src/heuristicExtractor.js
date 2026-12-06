@@ -5,7 +5,8 @@
  * Uses semantic HTML selectors and noise removal patterns.
  */
 
-const HeuristicExtractor = (() => {
+// var (not const) so popup.js can re-inject this file into the same tab.
+var HeuristicExtractor = (() => {
   'use strict';
 
   // Noise element selectors - elements that typically contain non-content

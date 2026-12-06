@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Extraction harness</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 24px; }
+      pre { background: #f6f7f9; padding: 16px; border-radius: 8px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <pre id="output">Loading fixture…</pre>
+
+    <script type="text/template" id="fixture">
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <base href="https://example.com/fixtures/article" />
+          <title>Startup Runway Calculator | Example</title>
+          <meta property="og:title" content="Building a Startup Runway Calculator" />
+          <meta property="og:site_name" content="Example Engineering" />
+          <meta name="author" content="Ada Lovelace" />
+          <meta property="article:published_time" content="2024-05-01T10:00:00Z" />
+        </head>
+        <body>
+          <article>
+            <h1>Building a Startup Runway Calculator</h1>
+            <p>
+              A runway calculator answers one question: how many months of cash
+              are left? This fixture is long enough for Readability to treat the
+              article as the main content of the page, with several paragraphs of
+              realistic prose so the extractor does not fall back to the whole
+              body. It also contains the structures that matter most when a page
+              is converted for an LLM: a table, a fenced code block, images that
+              need lazy loading, and links that are relative to the site root.
+            </p>
+            <h2>Monthly burn</h2>
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Monthly cost</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Salaries</td><td>$42,000</td></tr>
+                <tr><td>Infrastructure</td><td>$3,500</td></tr>
+              </tbody>
+            </table>
+            <h2>Calculation</h2>
+            <pre><code class="language-js">const runway = cash / burn;
+console.log(runway);</code></pre>
+            <p><img src="/images/runway-chart.png" alt="Runway chart" /></p>
+            <p><img data-src="/images/lazy-chart.png" alt="Lazy loaded chart" /></p>
+            <p><a href="/docs/finance">Finance documentation</a></p>
+            <ul><li>Cash on hand</li><li>Net burn</li></ul>
+            <blockquote>Runway is a planning tool, not a promise.</blockquote>
+          </article>
+        </body>
+      </html>
+    </script>
+
+    <script src="../../lib/turndown.js"></script>
+    <script src="../../lib/turndown-plugin-gfm.js"></script>
+    <script src="../../src/shared.js"></script>
+    <script src="../../src/markdown.js"></script>
+    <script src="../../lib/readability.js"></script>
+    <script src="../../src/heuristicExtractor.js"></script>
+    <script src="../../src/siteProcessors.js"></script>
+    <script src="../../src/extractor.js"></script>
+    <script>
+      const settings = {
+        extractionMode: "smart",
+        useSiteProcessors: true,
+        enabledProcessors: {},
+        excludeTags: "script,style,noscript",
+        includeFrontMatter: true,
+      };
+
+      const source = document.getElementById("fixture").textContent;
+      const doc = new DOMParser().parseFromString(source, "text/html");
+      const output = document.getElementById("output");
+
+      try {
+        const result = Web2MarkdownExtractor.extract(
+          doc,
+          "https://example.com/fixtures/article",
+          settings
+        );
+        window.__result = result;
+        output.textContent =
+          JSON.stringify(
+            { tier: result.tier, title: result.title, meta: result.meta },
+            null,
+            2
+          ) +
+          "\n\n" +
+          result.markdown;
+      } catch (error) {
+        window.__result = { error: String(error) };
+        output.textContent = "ERROR: " + (error.stack || error);
+      }
+    </script>
+  </body>
+</html>
