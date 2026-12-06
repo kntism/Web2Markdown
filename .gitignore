@@ -3,4 +3,4 @@ Thumbs.db
 release/
 node_modules/
 *.log
-store/_*
+store/_*.cws-secrets.local

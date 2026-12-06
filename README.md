@@ -150,9 +150,8 @@ the runtime files. `npm run bump -- x.y.z` updates the version in
 
 ### Releasing
 
-Chrome Web Store uploads and review submissions are automated by
-`.github/workflows/release.yml`. See [RELEASING.md](RELEASING.md) for the one-time
-OAuth/Google Cloud setup and the release checklist.
+Chrome Web Store releases are uploaded manually from the Developer Dashboard.
+See [RELEASING.md](RELEASING.md) for the release checklist.
 
 Store listing images are built from the real UI with `npm run screenshots`
 (Windows) and live in [store/](store/README.md).

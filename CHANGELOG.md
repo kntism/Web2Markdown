@@ -12,8 +12,7 @@
 - `Alt+Shift+M` command and a page context menu entry.
 - Shared design tokens, redesigned options page, dark mode.
 - CI workflow, packaging script, browser extraction harness, privacy notice.
-- Chrome Web Store API v2 release workflow, OAuth refresh-token helper and
-  version bump script.
+- Version bump script and a manual release checklist.
 - Store listing assets: three 1280×800 screenshots and a 440×280 promo tile.
 
 ### Changed
